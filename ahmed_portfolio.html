@@ -1,0 +1,654 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Ahmed Akram — Backend Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg:       #0a0a0f;
+    --bg2:      #111118;
+    --bg3:      #1a1a24;
+    --border:   rgba(255,255,255,0.07);
+    --border2:  rgba(255,255,255,0.13);
+    --text:     #f0ede8;
+    --muted:    rgba(240,237,232,0.45);
+    --accent:   #c8a96e;
+    --accent2:  #e8c98e;
+    --teal:     #4ecdc4;
+    --red:      #e8625a;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'Outfit', sans-serif;
+    background: var(--bg);
+    color: var(--text);
+    line-height: 1.7;
+    overflow-x: hidden;
+  }
+
+  /* ── Scrollbar ── */
+  ::-webkit-scrollbar { width: 4px; }
+  ::-webkit-scrollbar-track { background: var(--bg); }
+  ::-webkit-scrollbar-thumb { background: var(--bg3); border-radius: 2px; }
+
+  /* ── Noise overlay ── */
+  body::before {
+    content: '';
+    position: fixed;
+    inset: 0;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='0.04'/%3E%3C/svg%3E");
+    pointer-events: none;
+    z-index: 0;
+    opacity: 0.4;
+  }
+
+  /* ── Glow orbs ── */
+  .orb {
+    position: fixed;
+    border-radius: 50%;
+    filter: blur(120px);
+    pointer-events: none;
+    z-index: 0;
+  }
+  .orb-1 { width: 500px; height: 500px; background: rgba(200,169,110,0.06); top: -100px; right: -100px; }
+  .orb-2 { width: 400px; height: 400px; background: rgba(78,205,196,0.04); bottom: 20%; left: -80px; }
+
+  /* ── Nav ── */
+  nav {
+    position: fixed; top: 0; left: 0; right: 0;
+    z-index: 100;
+    display: flex; align-items: center;
+    padding: 0 5vw; height: 64px;
+    background: rgba(10,10,15,0.85);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid var(--border);
+  }
+  .nav-logo {
+    font-family: 'Playfair Display', serif;
+    font-size: 18px; color: var(--accent);
+    margin-right: auto;
+    text-decoration: none;
+  }
+  .nav-links { display: flex; gap: 32px; }
+  .nav-links a {
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 0.08em; text-transform: uppercase;
+    color: var(--muted); text-decoration: none;
+    transition: color 0.2s;
+  }
+  .nav-links a:hover { color: var(--text); }
+
+  /* ── Sections ── */
+  section { position: relative; z-index: 1; }
+
+  /* ── Hero ── */
+  #hero {
+    min-height: 100vh;
+    display: flex; flex-direction: column;
+    justify-content: center;
+    padding: 120px 5vw 80px;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .hero-eyebrow {
+    display: inline-flex; align-items: center; gap: 10px;
+    font-size: 12px; font-weight: 500;
+    letter-spacing: 0.18em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 28px;
+  }
+  .hero-eyebrow::before {
+    content: '';
+    display: block; width: 28px; height: 1px;
+    background: var(--accent);
+  }
+  h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(48px, 7vw, 88px);
+    font-weight: 700; line-height: 1.05;
+    letter-spacing: -0.02em;
+    margin-bottom: 28px;
+  }
+  h1 em {
+    font-style: italic;
+    color: var(--accent);
+  }
+  .hero-sub {
+    font-size: 18px; font-weight: 300;
+    color: var(--muted); max-width: 560px;
+    line-height: 1.75; margin-bottom: 48px;
+  }
+  .hero-ctas { display: flex; gap: 14px; flex-wrap: wrap; }
+
+  .btn-primary {
+    display: inline-flex; align-items: center; gap: 8px;
+    background: var(--accent); color: #0a0a0f;
+    padding: 13px 28px; border-radius: 4px;
+    font-size: 13px; font-weight: 600;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none;
+    transition: background 0.2s, transform 0.15s;
+  }
+  .btn-primary:hover { background: var(--accent2); transform: translateY(-2px); }
+
+  .btn-outline {
+    display: inline-flex; align-items: center; gap: 8px;
+    border: 1px solid var(--border2); color: var(--text);
+    padding: 13px 28px; border-radius: 4px;
+    font-size: 13px; font-weight: 400;
+    letter-spacing: 0.06em; text-transform: uppercase;
+    text-decoration: none;
+    transition: border-color 0.2s, transform 0.15s;
+  }
+  .btn-outline:hover { border-color: var(--accent); color: var(--accent); transform: translateY(-2px); }
+
+  .hero-scroll {
+    margin-top: 80px;
+    display: flex; align-items: center; gap: 12px;
+    font-size: 11px; letter-spacing: 0.14em;
+    text-transform: uppercase; color: var(--muted);
+  }
+  .scroll-line {
+    width: 40px; height: 1px;
+    background: var(--muted);
+    animation: scrollPulse 2s ease-in-out infinite;
+  }
+  @keyframes scrollPulse {
+    0%, 100% { width: 40px; opacity: 0.4; }
+    50% { width: 60px; opacity: 0.9; }
+  }
+
+  /* ── Stats strip ── */
+  .stats-strip {
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    max-width: 1100px; margin: 0 auto;
+  }
+  .stat-item {
+    padding: 36px 5vw;
+    border-right: 1px solid var(--border);
+  }
+  .stat-item:last-child { border-right: none; }
+  .stat-number {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px; font-weight: 700;
+    color: var(--accent); line-height: 1;
+    margin-bottom: 6px;
+  }
+  .stat-label {
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── Story ── */
+  #story { padding: 120px 5vw; max-width: 1100px; margin: 0 auto; }
+  .section-label {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.2em; text-transform: uppercase;
+    color: var(--accent); margin-bottom: 20px;
+  }
+  h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(32px, 4vw, 52px);
+    font-weight: 700; line-height: 1.15;
+    letter-spacing: -0.02em; margin-bottom: 40px;
+  }
+  .story-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 48px; align-items: start;
+  }
+  .story-text p {
+    font-size: 16px; font-weight: 300;
+    color: rgba(240,237,232,0.75);
+    line-height: 1.85; margin-bottom: 20px;
+  }
+  .story-text p strong {
+    color: var(--text); font-weight: 500;
+  }
+  .story-callout {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-left: 3px solid var(--accent);
+    border-radius: 4px;
+    padding: 32px;
+    font-family: 'Playfair Display', serif;
+    font-size: 20px; font-style: italic;
+    color: var(--accent2);
+    line-height: 1.6;
+  }
+  .story-callout cite {
+    display: block; margin-top: 16px;
+    font-family: 'Outfit', sans-serif;
+    font-size: 12px; font-style: normal;
+    letter-spacing: 0.1em; text-transform: uppercase;
+    color: var(--muted);
+  }
+
+  /* ── Skills ── */
+  #skills { padding: 80px 5vw 120px; max-width: 1100px; margin: 0 auto; }
+  .skills-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 1px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    overflow: hidden;
+    margin-top: 48px;
+  }
+  .skill-cell {
+    background: var(--bg2);
+    padding: 28px 24px;
+    transition: background 0.2s;
+  }
+  .skill-cell:hover { background: var(--bg3); }
+  .skill-icon {
+    font-size: 22px; margin-bottom: 12px;
+    display: block;
+  }
+  .skill-name {
+    font-size: 14px; font-weight: 500;
+    margin-bottom: 4px;
+  }
+  .skill-level {
+    font-size: 11px; color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+  .skill-bar {
+    height: 2px; background: var(--bg3);
+    border-radius: 1px; margin-top: 12px;
+    overflow: hidden;
+  }
+  .skill-bar-fill {
+    height: 100%; background: var(--accent);
+    border-radius: 1px;
+    transition: width 1s ease;
+  }
+
+  /* ── Project ── */
+  #projects { padding: 80px 5vw 120px; max-width: 1100px; margin: 0 auto; }
+  .project-card {
+    background: var(--bg2);
+    border: 1px solid var(--border);
+    border-radius: 8px; overflow: hidden;
+    margin-top: 48px;
+    transition: border-color 0.25s;
+  }
+  .project-card:hover { border-color: var(--border2); }
+  .project-header {
+    padding: 48px 48px 0;
+    display: flex; justify-content: space-between;
+    align-items: flex-start; flex-wrap: wrap; gap: 20px;
+  }
+  .project-tag {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.12em; text-transform: uppercase;
+    color: var(--teal);
+    border: 1px solid rgba(78,205,196,0.25);
+    padding: 5px 12px; border-radius: 20px;
+  }
+  .project-tag::before {
+    content: '';
+    width: 5px; height: 5px;
+    border-radius: 50%; background: var(--teal);
+  }
+  .project-links { display: flex; gap: 10px; }
+  .project-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    font-size: 12px; font-weight: 400;
+    letter-spacing: 0.06em;
+    color: var(--muted); text-decoration: none;
+    border: 1px solid var(--border);
+    padding: 7px 14px; border-radius: 4px;
+    transition: color 0.2s, border-color 0.2s;
+  }
+  .project-link:hover { color: var(--accent); border-color: var(--accent); }
+  .project-body { padding: 32px 48px; }
+  .project-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 32px; font-weight: 700;
+    margin-bottom: 16px; line-height: 1.2;
+  }
+  .project-desc {
+    font-size: 15px; font-weight: 300;
+    color: rgba(240,237,232,0.7);
+    line-height: 1.8; max-width: 640px;
+    margin-bottom: 36px;
+  }
+  .endpoint-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 10px; margin-bottom: 36px;
+  }
+  .endpoint {
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    border-radius: 4px;
+    padding: 12px 16px;
+    display: flex; align-items: center; gap: 10px;
+    font-family: 'Outfit', monospace;
+    font-size: 13px;
+  }
+  .method {
+    font-size: 10px; font-weight: 600;
+    letter-spacing: 0.06em; padding: 2px 7px;
+    border-radius: 3px; flex-shrink: 0;
+  }
+  .method-get  { background: rgba(78,205,196,0.15); color: var(--teal); }
+  .method-post { background: rgba(200,169,110,0.15); color: var(--accent); }
+  .endpoint-path { color: var(--muted); }
+
+  .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; }
+  .tech-tag {
+    font-size: 11px; font-weight: 500;
+    letter-spacing: 0.08em;
+    background: var(--bg3);
+    border: 1px solid var(--border);
+    color: var(--muted);
+    padding: 5px 12px; border-radius: 20px;
+  }
+
+  .project-visual {
+    margin: 0 48px 48px;
+    background: var(--bg);
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    padding: 24px;
+    font-family: 'Outfit', monospace;
+    font-size: 13px; line-height: 1.7;
+    color: var(--muted);
+    overflow-x: auto;
+  }
+  .code-line { display: block; }
+  .code-key   { color: #7ec8e3; }
+  .code-str   { color: #c8a96e; }
+  .code-num   { color: #98c379; }
+  .code-punc  { color: rgba(240,237,232,0.3); }
+
+  /* ── Contact ── */
+  #contact {
+    padding: 120px 5vw;
+    border-top: 1px solid var(--border);
+    text-align: center;
+    max-width: 1100px; margin: 0 auto;
+  }
+  .contact-email {
+    display: inline-block;
+    font-family: 'Playfair Display', serif;
+    font-size: clamp(20px, 3vw, 32px);
+    font-style: italic;
+    color: var(--accent);
+    text-decoration: none;
+    border-bottom: 1px solid transparent;
+    transition: border-color 0.2s;
+    margin: 24px 0 48px;
+  }
+  .contact-email:hover { border-color: var(--accent); }
+
+  /* ── Footer ── */
+  footer {
+    border-top: 1px solid var(--border);
+    padding: 28px 5vw;
+    display: flex; justify-content: space-between;
+    align-items: center;
+    font-size: 12px; color: var(--muted);
+    letter-spacing: 0.06em;
+  }
+
+  /* ── Animations ── */
+  @keyframes fadeUp {
+    from { opacity: 0; transform: translateY(24px); }
+    to   { opacity: 1; transform: translateY(0); }
+  }
+  .fade-up { animation: fadeUp 0.7s ease both; }
+  .delay-1 { animation-delay: 0.1s; }
+  .delay-2 { animation-delay: 0.25s; }
+  .delay-3 { animation-delay: 0.4s; }
+  .delay-4 { animation-delay: 0.55s; }
+  .delay-5 { animation-delay: 0.7s; }
+
+  /* ── Responsive ── */
+  @media (max-width: 720px) {
+    .story-grid { grid-template-columns: 1fr; }
+    .stats-strip { grid-template-columns: 1fr; }
+    .stat-item { border-right: none; border-bottom: 1px solid var(--border); }
+    .project-header, .project-body { padding: 28px 24px 0; }
+    .project-visual { margin: 0 24px 32px; }
+    .nav-links { display: none; }
+  }
+</style>
+</head>
+<body>
+
+<div class="orb orb-1"></div>
+<div class="orb orb-2"></div>
+
+<!-- NAV -->
+<nav>
+  <a href="#hero" class="nav-logo">AA</a>
+  <div class="nav-links">
+    <a href="#story">Story</a>
+    <a href="#skills">Skills</a>
+    <a href="#projects">Projects</a>
+    <a href="#contact">Contact</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-eyebrow fade-up">Backend Developer · Cairo, Egypt</div>
+  <h1 class="fade-up delay-1">
+    From drilling teeth<br>to <em>drilling APIs.</em>
+  </h1>
+  <p class="hero-sub fade-up delay-2">
+    I'm Ahmed Akram — a dentist who fell in love with code. I build clean, secure backend systems with Python & Django, bringing the same precision I used in the clinic to every API I ship.
+  </p>
+  <div class="hero-ctas fade-up delay-3">
+    <a href="#projects" class="btn-primary">View my work ↓</a>
+    <a href="#contact" class="btn-outline">Get in touch</a>
+  </div>
+  <div class="hero-scroll fade-up delay-4">
+    <span class="scroll-line"></span>
+    <span>Scroll to explore</span>
+  </div>
+</section>
+
+<!-- STATS -->
+<div class="stats-strip">
+  <div class="stat-item">
+    <div class="stat-number">5+</div>
+    <div class="stat-label">Months of intensive learning</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">1</div>
+    <div class="stat-label">Deployed production API</div>
+  </div>
+  <div class="stat-item">
+    <div class="stat-number">∞</div>
+    <div class="stat-label">Attention to detail</div>
+  </div>
+</div>
+
+<!-- STORY -->
+<section id="story">
+  <div class="section-label">My background</div>
+  <h2>A different kind<br>of <em style="font-style:italic; color:var(--accent)">developer</em></h2>
+  <div class="story-grid">
+    <div class="story-text">
+      <p>
+        I spent years as a practicing dentist — diagnosing problems, working with precision under pressure, and translating complex medical concepts to patients who needed clarity, not jargon.
+      </p>
+      <p>
+        Then I discovered programming. What started as curiosity became an obsession. The <strong>logical thinking, the attention to detail, the satisfaction of getting something exactly right</strong> — it was the same feeling I had in the clinic, but with infinite scale.
+      </p>
+      <p>
+        Over the past 5 months I've dedicated myself to mastering <strong>Python, Django, and REST API development</strong> — building real, deployed projects from scratch and learning everything from database design to deployment on Render.
+      </p>
+      <p>
+        I'm especially excited about <strong>HealthTech and MedTech</strong> — where my dual background lets me understand both the code and the users it serves.
+      </p>
+    </div>
+    <div>
+      <div class="story-callout">
+        "Debugging code requires the same patience as diagnosing a patient. You gather evidence, form a hypothesis, and test — methodically, until you find the root cause."
+        <cite>— Ahmed Akram</cite>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+  <div class="section-label">Technical stack</div>
+  <h2>What I build <em style="font-style:italic; color:var(--accent)">with</em></h2>
+  <div class="skills-grid">
+    <div class="skill-cell">
+      <span class="skill-icon">🐍</span>
+      <div class="skill-name">Python</div>
+      <div class="skill-level">Primary language</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:85%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <span class="skill-icon">🎸</span>
+      <div class="skill-name">Django</div>
+      <div class="skill-level">Web framework</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <span class="skill-icon">⚡</span>
+      <div class="skill-name">Django REST Framework</div>
+      <div class="skill-level">API development</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:80%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <span class="skill-icon">🔐</span>
+      <div class="skill-name">Djoser / JWT</div>
+      <div class="skill-level">Authentication</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <span class="skill-icon">🗄️</span>
+      <div class="skill-name">PostgreSQL</div>
+      <div class="skill-level">Database</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:70%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <span class="skill-icon">🚀</span>
+      <div class="skill-name">Render</div>
+      <div class="skill-level">Deployment</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:72%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <span class="skill-icon">📬</span>
+      <div class="skill-name">Postman</div>
+      <div class="skill-level">API testing & docs</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:78%"></div></div>
+    </div>
+    <div class="skill-cell">
+      <span class="skill-icon">🔧</span>
+      <div class="skill-name">Git & GitHub</div>
+      <div class="skill-level">Version control</div>
+      <div class="skill-bar"><div class="skill-bar-fill" style="width:75%"></div></div>
+    </div>
+  </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+  <div class="section-label">Featured work</div>
+  <h2>What I've <em style="font-style:italic; color:var(--accent)">shipped</em></h2>
+
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-tag">Live · Production</span>
+      <div class="project-links">
+        <a href="https://my-marketplace-project.onrender.com" class="project-link" target="_blank">↗ Live demo</a>
+        <a href="https://github.com/Ahmed44899" class="project-link" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-title">Marketplace API</div>
+      <p class="project-desc">
+        A full-featured marketplace REST API built with Django REST Framework — covering product listings, order management, token authentication, and a polished React frontend. Deployed on Render with a PostgreSQL database.
+      </p>
+      <div class="endpoint-grid">
+        <div class="endpoint">
+          <span class="method method-get">GET</span>
+          <span class="endpoint-path">/marketplace/products/</span>
+        </div>
+        <div class="endpoint">
+          <span class="method method-post">POST</span>
+          <span class="endpoint-path">/marketplace/products/</span>
+        </div>
+        <div class="endpoint">
+          <span class="method method-get">GET</span>
+          <span class="endpoint-path">/marketplace/orders/</span>
+        </div>
+        <div class="endpoint">
+          <span class="method method-post">POST</span>
+          <span class="endpoint-path">/marketplace/orders/</span>
+        </div>
+        <div class="endpoint">
+          <span class="method method-post">POST</span>
+          <span class="endpoint-path">/auth/token/login/</span>
+        </div>
+        <div class="endpoint">
+          <span class="method method-get">GET</span>
+          <span class="endpoint-path">/marketplace/product_detail/{id}/</span>
+        </div>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Django</span>
+        <span class="tech-tag">DRF</span>
+        <span class="tech-tag">Djoser</span>
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">Render</span>
+        <span class="tech-tag">React</span>
+        <span class="tech-tag">Postman</span>
+      </div>
+    </div>
+    <div class="project-visual">
+      <span class="code-line"><span class="code-punc">{</span></span>
+      <span class="code-line">  <span class="code-key">"id"</span><span class="code-punc">:</span> <span class="code-num">1</span><span class="code-punc">,</span></span>
+      <span class="code-line">  <span class="code-key">"name"</span><span class="code-punc">:</span> <span class="code-str">"Artisan Coffee Blend"</span><span class="code-punc">,</span></span>
+      <span class="code-line">  <span class="code-key">"price"</span><span class="code-punc">:</span> <span class="code-num">24.99</span><span class="code-punc">,</span></span>
+      <span class="code-line">  <span class="code-key">"stock"</span><span class="code-punc">:</span> <span class="code-str">"42.00"</span><span class="code-punc">,</span></span>
+      <span class="code-line">  <span class="code-key">"description"</span><span class="code-punc">:</span> <span class="code-str">"Single origin, ethically sourced"</span></span>
+      <span class="code-line"><span class="code-punc">}</span></span>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+  <div class="section-label">Let's work together</div>
+  <h2>I'm open to<br><em style="font-style:italic; color:var(--accent)">opportunities</em></h2>
+  <p style="color:var(--muted); font-size:16px; font-weight:300; max-width:480px; margin: 0 auto 8px;">
+    Especially interested in backend, full-stack, or MedTech roles where my unique background adds real value.
+  </p>
+  <a href="mailto:ahmed44899@gmail.com" class="contact-email">ahmed44899@gmail.com</a>
+  <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
+    <a href="https://www.linkedin.com/in/ahmed-akram-724481104/" class="btn-outline" target="_blank">LinkedIn ↗</a>
+    <a href="https://github.com/Ahmed44899" class="btn-outline" target="_blank">GitHub ↗</a>
+    <a href="https://my-marketplace-project.onrender.com" class="btn-primary" target="_blank">Live project ↗</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <span>© 2026 Ahmed Akram</span>
+  <span>Built with Python · Django · Passion</span>
+</footer>
+
+</body>
+</html>
