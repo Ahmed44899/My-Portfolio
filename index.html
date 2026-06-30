@@ -301,6 +301,13 @@
     width: 5px; height: 5px;
     border-radius: 50%; background: var(--teal);
   }
+  .project-tag.is-offline {
+    color: var(--muted);
+    border-color: var(--border2);
+  }
+  .project-tag.is-offline::before {
+    background: var(--muted);
+  }
   .project-links { display: flex; gap: 10px; }
   .project-link {
     display: inline-flex; align-items: center; gap: 6px;
@@ -343,8 +350,9 @@
     letter-spacing: 0.06em; padding: 2px 7px;
     border-radius: 3px; flex-shrink: 0;
   }
-  .method-get  { background: rgba(78,205,196,0.15); color: var(--teal); }
-  .method-post { background: rgba(200,169,110,0.15); color: var(--accent); }
+  .method-get   { background: rgba(78,205,196,0.15); color: var(--teal); }
+  .method-post  { background: rgba(200,169,110,0.15); color: var(--accent); }
+  .method-patch { background: rgba(232,201,142,0.15); color: var(--accent2); }
   .endpoint-path { color: var(--muted); }
 
   .tech-tags { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -465,12 +473,12 @@
 <!-- STATS -->
 <div class="stats-strip">
   <div class="stat-item">
-    <div class="stat-number">5+</div>
+    <div class="stat-number">6+</div>
     <div class="stat-label">Months of intensive learning</div>
   </div>
   <div class="stat-item">
-    <div class="stat-number">1</div>
-    <div class="stat-label">Deployed production API</div>
+    <div class="stat-number">2</div>
+    <div class="stat-label">Deployed production APIs</div>
   </div>
   <div class="stat-item">
     <div class="stat-number">∞</div>
@@ -491,7 +499,7 @@
         Then I discovered programming. What started as curiosity became an obsession. The <strong>logical thinking, the attention to detail, the satisfaction of getting something exactly right</strong> — it was the same feeling I had in the clinic, but with infinite scale.
       </p>
       <p>
-        Over the past 5 months I've dedicated myself to mastering <strong>Python, Django, and REST API development</strong> — building real, deployed projects from scratch and learning everything from database design to deployment on Render.
+        Over the past 6 months I've dedicated myself to mastering <strong>Python, Django, and REST API development</strong> — building real, deployed projects from scratch, including a full dental clinic management system with role-based auth, automated invoicing, and X-ray imaging — and learning everything from database design to Docker and deployment on Render.
       </p>
       <p>
         I'm especially excited about <strong>HealthTech and MedTech</strong> — where my dual background lets me understand both the code and the users it serves.
@@ -571,14 +579,76 @@
     <div class="project-header">
       <span class="project-tag">Live · Production</span>
       <div class="project-links">
-        <a href="https://my-marketplace-project.onrender.com" class="project-link" target="_blank">↗ Live demo</a>
+        <a href="https://dental-clinic-system-w18t.onrender.com" class="project-link" target="_blank">↗ Live demo</a>
+        <a href="https://github.com/Ahmed44899/Dental-Clinic-System" class="project-link" target="_blank">↗ GitHub</a>
+      </div>
+    </div>
+    <div class="project-body">
+      <div class="project-title">Dental Clinic Management System</div>
+      <p class="project-desc">
+        A full dental clinic backend built with Django REST Framework — my most substantial project to date. Custom role-based authentication (dentist / receptionist / admin), JWT auth, appointment scheduling with signal-driven automatic invoicing, dual local + cloud X-ray storage via Cloudinary, and a custom management command that auto-imports X-rays from an external system. Fully tested with pytest and factory_boy, containerized with Docker, and deployed on Render with PostgreSQL.
+      </p>
+      <div class="endpoint-grid">
+        <div class="endpoint">
+          <span class="method method-post">POST</span>
+          <span class="endpoint-path">/api/appointments/</span>
+        </div>
+        <div class="endpoint">
+          <span class="method method-patch">PATCH</span>
+          <span class="endpoint-path">/api/appointments/{id}/invoice/</span>
+        </div>
+        <div class="endpoint">
+          <span class="method method-post">POST</span>
+          <span class="endpoint-path">/api/xrays/</span>
+        </div>
+        <div class="endpoint">
+          <span class="method method-get">GET</span>
+          <span class="endpoint-path">/api/xrays/?patient={id}</span>
+        </div>
+        <div class="endpoint">
+          <span class="method method-get">GET</span>
+          <span class="endpoint-path">/api/patients/search/</span>
+        </div>
+        <div class="endpoint">
+          <span class="method method-post">POST</span>
+          <span class="endpoint-path">/api/accounts/login/</span>
+        </div>
+      </div>
+      <div class="tech-tags">
+        <span class="tech-tag">Python</span>
+        <span class="tech-tag">Django</span>
+        <span class="tech-tag">DRF</span>
+        <span class="tech-tag">JWT Auth</span>
+        <span class="tech-tag">PostgreSQL</span>
+        <span class="tech-tag">Docker</span>
+        <span class="tech-tag">Cloudinary</span>
+        <span class="tech-tag">pytest</span>
+        <span class="tech-tag">Render</span>
+        <span class="tech-tag">Signals</span>
+      </div>
+    </div>
+    <div class="project-visual">
+      <span class="code-line"><span class="code-punc">{</span></span>
+      <span class="code-line">  <span class="code-key">"patient"</span><span class="code-punc">:</span> <span class="code-str">"Ahmed Hassan"</span><span class="code-punc">,</span></span>
+      <span class="code-line">  <span class="code-key">"dentist"</span><span class="code-punc">:</span> <span class="code-str">"Dr. Mohamed"</span><span class="code-punc">,</span></span>
+      <span class="code-line">  <span class="code-key">"chief_complaint"</span><span class="code-punc">:</span> <span class="code-str">"Toothache"</span><span class="code-punc">,</span></span>
+      <span class="code-line">  <span class="code-key">"status"</span><span class="code-punc">:</span> <span class="code-str">"scheduled"</span><span class="code-punc">,</span></span>
+      <span class="code-line">  <span class="code-key">"invoice"</span><span class="code-punc">:</span> <span class="code-punc">{</span> <span class="code-key">"balance"</span><span class="code-punc">:</span> <span class="code-str">"0.00"</span> <span class="code-punc">}</span> <span class="code-punc">// auto-created by signal</span></span>
+      <span class="code-line"><span class="code-punc">}</span></span>
+    </div>
+  </div>
+
+  <div class="project-card">
+    <div class="project-header">
+      <span class="project-tag is-offline">Offline · DB paused to free Render's tier</span>
+      <div class="project-links">
         <a href="https://github.com/Ahmed44899" class="project-link" target="_blank">↗ GitHub</a>
       </div>
     </div>
     <div class="project-body">
       <div class="project-title">Marketplace API</div>
       <p class="project-desc">
-        A full-featured marketplace REST API built with Django REST Framework — covering product listings, order management, token authentication, and a polished React frontend. Deployed on Render with a PostgreSQL database.
+        A full-featured marketplace REST API built with Django REST Framework — covering product listings, order management, token authentication, and a polished React frontend. Originally deployed on Render with PostgreSQL; currently offline since I'm running both projects on a single free-tier database slot. Code and docs remain on GitHub.
       </p>
       <div class="endpoint-grid">
         <div class="endpoint">
@@ -640,7 +710,7 @@
   <div style="display:flex; gap:14px; justify-content:center; flex-wrap:wrap;">
     <a href="https://www.linkedin.com/in/ahmed-akram-724481104/" class="btn-outline" target="_blank">LinkedIn ↗</a>
     <a href="https://github.com/Ahmed44899" class="btn-outline" target="_blank">GitHub ↗</a>
-    <a href="https://my-marketplace-project.onrender.com" class="btn-primary" target="_blank">Live project ↗</a>
+    <a href="https://dental-clinic-system-w18t.onrender.com" class="btn-primary" target="_blank">Live project ↗</a>
   </div>
 </section>
 
